@@ -55,9 +55,19 @@ main p { margin: 0 0 1.45em; }
 .mail { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .mail:hover { text-decoration: none; }
 
+/* phones: the whole page fits on one screen, no scrolling.
+   The type size follows the screen height (16px on most phones,
+   a little smaller on short ones) and the spaces are tighter. */
 @media (max-width: 640px) {
-  :root { --size: 16px; --ar-size: 17px; }
+  :root { --size: clamp(12.5px, calc(100vh / 44), 16px); --ar-size: 17px; }
+  @supports (height: 100svh) {
+    :root { --size: clamp(12.5px, calc(100svh / 44), 16px); }
+  }
   .sig { --w: 6.5em; }
-  body { padding: 20px 20px 48px; }
-  main { margin-top: 5.8em; }
+  body { padding: 20px; }
+  main { margin-top: clamp(1.8em, 7vh, 4em); }
+  main p { margin-bottom: 0.8em; }
+  .rows { margin-top: 1.8em; }
+  .row { padding: 0.55em 0.1em; }
+  .contact { margin-top: 1.3em; }
 }
